@@ -1,0 +1,10 @@
+# Data engineering & EDA (Ning). Other members: add your packages below.
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.2
+joblib>=1.2
+pyarrow>=12.0
+matplotlib>=3.7
+seaborn>=0.13
+jupyter
+kaggle

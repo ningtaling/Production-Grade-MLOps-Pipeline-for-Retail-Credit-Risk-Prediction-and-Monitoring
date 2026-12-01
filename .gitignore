@@ -1,0 +1,28 @@
+# Data (regenerate with src/preprocessing.py; see data/README.md)
+data/raw/
+data/processed/
+data/synthetic*/
+*.csv
+*.parquet
+*.zip
+*.joblib
+!data/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Notebooks
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
