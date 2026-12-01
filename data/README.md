@@ -41,14 +41,14 @@ Outputs in `data/processed/`:
 
 | File | Content | Used by |
 |---|---|---|
-| `train.csv` | 80% stratified split: `SK_ID_CURR`, `TARGET`, engineered features (not imputed or encoded) | Member 2 (training), Member 4 (reference data) |
-| `test.csv` | 20% stratified split, same columns | Member 3 (original test inference), Member 4 (drift test) |
-| `preprocessor.joblib` | sklearn `ColumnTransformer` (impute, scale, one-hot) **fitted on train only** | Member 2 / 3 |
+| `train.csv` | 80% stratified split: `SK_ID_CURR`, `TARGET`, engineered features (not imputed or encoded) | Rebecca (training), Rita (reference data) |
+| `test.csv` | 20% stratified split, same columns | Mike (original test inference), Rita (drift test) |
+| `preprocessor.joblib` | sklearn `ColumnTransformer` (impute, scale, one-hot) **fitted on train only** | Rebecca / Mike |
 | `feature_metadata.json` | numeric and categorical feature lists, dropped columns, split summary | everyone |
 
 Split: `train_test_split(test_size=0.2, stratify=TARGET, random_state=42)`.
 
-## 3. Using it (Member 2 / 3 / 4)
+## 3. Using it (Rebecca / Mike / Rita)
 
 ```python
 import joblib
