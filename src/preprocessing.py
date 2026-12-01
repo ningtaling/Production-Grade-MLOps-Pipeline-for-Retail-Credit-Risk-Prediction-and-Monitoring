@@ -10,7 +10,7 @@ Pipeline
    ``SK_ID_CURR`` and left-join them onto the applications.
 4. 80/20 stratified train/test split on ``TARGET``.
 5. Fit the preprocessor (column drop rules, imputation, scaling, one-hot) on the
-   TRAIN split only and save it, so Member 2 / 3 reuse exactly the same object.
+   TRAIN split only and save it, so Rebecca / Mike reuse exactly the same object.
 
 Outputs (``data/processed/``)
 -----------------------------
@@ -364,7 +364,7 @@ def select_feature_columns(train: pd.DataFrame, max_missing: float = 0.95):
 
 
 def build_preprocessor(num_cols: list[str], cat_cols: list[str]) -> ColumnTransformer:
-    """Unfitted preprocessor. Member 2 can wrap it in a Pipeline with any model."""
+    """Unfitted preprocessor. Rebecca can wrap it in a Pipeline with any model."""
     numeric = Pipeline([
         ("impute", SimpleImputer(strategy="median")),
         ("scale", StandardScaler()),  # needed by Logistic Regression; harmless for trees
