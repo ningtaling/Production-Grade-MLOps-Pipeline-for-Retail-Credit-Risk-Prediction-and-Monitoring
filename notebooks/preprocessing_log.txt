@@ -1,0 +1,18 @@
+2026-12-01 03:06:52,142 | INFO | application: (307507, 138)
+2026-12-01 03:06:52,142 | INFO | application done in 7.5s
+2026-12-01 03:07:26,499 | INFO | bureau: +176 features -> (307507, 314)
+2026-12-01 03:07:26,567 | INFO | bureau done in 34.4s
+2026-12-01 03:07:52,085 | INFO | previous: +222 features -> (307507, 536)
+2026-12-01 03:07:52,154 | INFO | previous done in 25.6s
+2026-12-01 03:08:14,587 | INFO | pos: +13 features -> (307507, 549)
+2026-12-01 03:08:14,653 | INFO | pos done in 22.5s
+2026-12-01 03:08:43,287 | INFO | installments: +24 features -> (307507, 573)
+2026-12-01 03:08:43,367 | INFO | installments done in 28.7s
+2026-12-01 03:09:02,911 | INFO | credit_card: +67 features -> (307507, 640)
+2026-12-01 03:09:02,983 | INFO | credit_card done in 19.6s
+2026-12-01 03:09:11,333 | INFO | train (246005, 640) (default rate 0.0807) | test (61502, 640) (default rate 0.0807)
+2026-12-01 03:09:11,404 | INFO | split done in 3.8s
+2026-12-01 03:09:52,421 | INFO | model features: 583 numeric + 14 categorical -> 686 after encoding (dropped 39 high-missing, 2 constant)
+2026-12-01 03:09:52,422 | INFO | fit preprocessor on train done in 41.0s
+2026-12-01 03:13:45,828 | INFO | write outputs done in 233.4s
+2026-12-01 03:13:45,829 | INFO | Saved outputs to /content/repo/data/processed
