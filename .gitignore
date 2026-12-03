@@ -26,3 +26,7 @@ mlartifacts/
 .DS_Store
 .vscode/
 .idea/
+
+# Training outputs (models/*.joblib and *.csv are already ignored above; figures can be committed)
+models_synthetic/
+mlflow.db
