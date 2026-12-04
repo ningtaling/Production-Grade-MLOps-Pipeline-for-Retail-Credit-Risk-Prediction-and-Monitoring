@@ -1,0 +1,6 @@
+# Keep the Docker build context small: only deployment/ is needed.
+# (data/ alone is several GB)
+*
+!deployment/app.py
+!deployment/requirements.txt
+!deployment/model/

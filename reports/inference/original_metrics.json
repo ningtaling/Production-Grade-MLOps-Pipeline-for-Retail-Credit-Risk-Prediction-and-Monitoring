@@ -1,0 +1,47 @@
+{
+  "tag": "original",
+  "input": "data/processed/test.csv",
+  "api_url": "http://localhost:8000",
+  "n_rows": 61502,
+  "run_at": "2026-12-04T08:55:17+00:00",
+  "model": {
+    "model_version": "xgb-champion-v1",
+    "estimator": "XGBClassifier",
+    "loaded_from": "joblib",
+    "model_uri": "/app/model/model.joblib",
+    "threshold": 0.5,
+    "n_required_features": 597,
+    "library_versions": {
+      "python": "3.12.16",
+      "scikit-learn": "1.6.1",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "xgboost": "3.4.1"
+    }
+  },
+  "latency": {
+    "total_seconds": 29.65,
+    "rows_per_second": 2074.4,
+    "batch_size": 1000,
+    "n_batches": 62,
+    "batch_ms_p50": 429.6,
+    "batch_ms_p95": 871.5
+  },
+  "metrics": {
+    "roc_auc": 0.7939306062008855,
+    "ks": 0.4487968443732835,
+    "brier": 0.06511051823400883,
+    "gini": 0.587861212401771,
+    "pr_auc": 0.2973256947647486,
+    "log_loss": 0.23410543729035937,
+    "mean_pred": 0.08001797195998793,
+    "base_rate": 0.08072908198107379
+  },
+  "reference_check": {
+    "file": "models/test_predictions.csv",
+    "column": "score_xgb",
+    "n_matched": 61502,
+    "max_abs_diff": 2.9790496847148518e-08,
+    "mean_abs_diff": 1.1289095865512928e-09
+  }
+}
