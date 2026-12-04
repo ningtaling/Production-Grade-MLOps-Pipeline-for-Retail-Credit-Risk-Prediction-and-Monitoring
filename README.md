@@ -30,3 +30,13 @@ python src/train.py --sample 50000 --cv 3   # quick dev run
 - Fitted models, `metrics.json`, `test_predictions.csv` and figures are not in Git (size); they are shared in the team Google Drive folder `credit-risk-mlops/models`.
 
 Limitations: no out-of-time validation is possible (dates are relative to each application); LR uses median imputation without missing-value indicators; the XGBoost tree count is selected on a train slice and reused in CV, so CV AUC is slightly optimistic (test AUC is unaffected).
+
+## Deployment & inference
+
+FastAPI + Docker prediction service and the client that scores the test set through it: see [`deployment/README.md`](deployment/README.md).
+
+```bash
+docker build -f deployment/Dockerfile -t credit-risk-api .
+docker run --rm -p 8000:8000 credit-risk-api                         # API docs at http://localhost:8000/docs
+python deployment/inference.py --reference-predictions models/test_predictions.csv
+```

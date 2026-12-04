@@ -30,3 +30,15 @@ mlartifacts/
 # Training outputs (models/*.joblib and *.csv are already ignored above; figures can be committed)
 models_synthetic/
 mlflow.db
+
+# Deployment: model files are copied in locally before `docker build` (see deployment/model/README.md)
+deployment/model/*
+!deployment/model/README.md
+deployment/sample_request*.json
+
+# Local retraining outputs / downloaded copies (not the team model)
+models_local/
+models_team/
+
+# Demo recordings (deployment/record_demo7.py)
+reports/video/

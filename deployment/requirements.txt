@@ -1,0 +1,22 @@
+# Runtime dependencies of the prediction API (installed in the Docker image).
+#
+# scikit-learn and xgboost MUST match the versions the model was trained with:
+# the model file is a pickled sklearn Pipeline, and unpickling it with another
+# scikit-learn version can fail or silently change results. If training ran in a
+# different environment (e.g. Colab), the API logs a warning at start-up with the
+# scikit-learn version the model was pickled with (also in GET /model_info as
+# "model_trained_with_sklearn"); pin that version below and rebuild the image.
+scikit-learn==1.6.1   # the team model (models/xgb.joblib, trained on Colab) was pickled with 1.6.1
+xgboost==3.4.1
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+joblib==1.6.0
+
+# API
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+
+# Only needed when MODEL_URI points to an MLflow model (models:/..., runs:/..., MLflow model dir)
+mlflow-skinny==3.18.0
