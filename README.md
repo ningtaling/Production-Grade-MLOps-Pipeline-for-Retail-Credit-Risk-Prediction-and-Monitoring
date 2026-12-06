@@ -40,3 +40,23 @@ docker build -f deployment/Dockerfile -t credit-risk-api .
 docker run --rm -p 8000:8000 credit-risk-api                         # API docs at http://localhost:8000/docs
 python deployment/inference.py --reference-predictions models/test_predictions.csv
 ```
+
+## Monitoring & drift simulation
+
+Evidently AI monitoring of the deployed API, five drift / corruption scenarios, alert rules and a
+dashboard: see [`monitoring/README.md`](monitoring/README.md).
+
+```bash
+pip install -r monitoring/requirements.txt      # separate env: Evidently needs pandas 2.x
+bash monitoring/run_all.sh                       # API must be running (see above)
+open reports/monitoring/index.html               # or: evidently ui --workspace monitoring/workspace --port 8001
+```
+
+| Run (61,502 test rows through the API) | Status | ROC-AUC | What fired |
+|---|---|---|---|
+| original (baseline) | OK | 0.7939 | nothing |
+| economic_shock (income × 0.3, credit × 2) | WARNING | 0.7810 | feature drift 7/29, range, score drift |
+| ext_source_shuffle (concept drift) | CRITICAL | 0.7061 | performance drop (feature drift blind) |
+| out_of_bounds | CRITICAL | 0.7931 | business-rule violations on 20% of rows |
+| column_swap | WARNING | 0.7939 | drift on the 2 swapped columns |
+| schema_change | CRITICAL | – | schema check, API answers HTTP 422 |

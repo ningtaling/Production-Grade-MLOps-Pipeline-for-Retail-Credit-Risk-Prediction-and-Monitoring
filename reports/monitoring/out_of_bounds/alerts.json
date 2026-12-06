@@ -1,0 +1,22 @@
+[
+  {
+    "severity": "critical",
+    "check": "data_quality",
+    "message": "EXT_SOURCE_2: 20.0% of rows violate the business rule (0.0, 1.0)"
+  },
+  {
+    "severity": "critical",
+    "check": "data_quality",
+    "message": "DAYS_BIRTH: 20.0% of rows violate the business rule (-36500.0, 0.0)"
+  },
+  {
+    "severity": "critical",
+    "check": "data_quality",
+    "message": "AMT_INCOME_TOTAL: 20.0% of rows violate the business rule (0.0, None)"
+  },
+  {
+    "severity": "warning",
+    "check": "data_drift",
+    "message": "3/29 columns drifted: AMT_INCOME_TOTAL, DAYS_BIRTH, EXT_SOURCE_2"
+  }
+]

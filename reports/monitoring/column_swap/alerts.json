@@ -1,0 +1,7 @@
+[
+  {
+    "severity": "warning",
+    "check": "data_drift",
+    "message": "2/29 columns drifted: AMT_CREDIT, AMT_INCOME_TOTAL"
+  }
+]

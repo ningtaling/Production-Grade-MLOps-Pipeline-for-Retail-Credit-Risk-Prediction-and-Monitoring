@@ -1,0 +1,17 @@
+[
+  {
+    "severity": "warning",
+    "check": "prediction_drift",
+    "message": "Evidently drift test on the score: Wasserstein distance (normed) 0.113 > 0.1"
+  },
+  {
+    "severity": "critical",
+    "check": "performance",
+    "message": "ROC-AUC 0.7061 vs baseline 0.7939 (drop 0.0878 > 0.02)"
+  },
+  {
+    "severity": "warning",
+    "check": "performance",
+    "message": "KS 0.3007 vs baseline 0.4488"
+  }
+]

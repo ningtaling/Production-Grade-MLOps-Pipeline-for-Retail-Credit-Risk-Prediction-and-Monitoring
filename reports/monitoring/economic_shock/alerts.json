@@ -1,0 +1,37 @@
+[
+  {
+    "severity": "warning",
+    "check": "data_quality",
+    "message": "AMT_INCOME_TOTAL: 11.4% of rows outside the reference range [2.61e+04, 1.35e+07]"
+  },
+  {
+    "severity": "warning",
+    "check": "data_quality",
+    "message": "CREDIT_INCOME_RATIO: 17.9% of rows outside the reference range [0.1037, 40]"
+  },
+  {
+    "severity": "warning",
+    "check": "data_quality",
+    "message": "ANNUITY_INCOME_RATIO: 2.1% of rows outside the reference range [0.00712, 1.393]"
+  },
+  {
+    "severity": "warning",
+    "check": "data_quality",
+    "message": "PAYMENT_RATE: 38.3% of rows outside the reference range [0.02207, 0.1244]"
+  },
+  {
+    "severity": "warning",
+    "check": "data_quality",
+    "message": "INCOME_PER_PERSON: 1.0% of rows outside the reference range [5143, 6.75e+06]"
+  },
+  {
+    "severity": "warning",
+    "check": "data_drift",
+    "message": "7/29 columns drifted: AMT_CREDIT, AMT_INCOME_TOTAL, ANNUITY_INCOME_RATIO, CREDIT_INCOME_RATIO, GOODS_CREDIT_RATIO, INCOME_PER_PERSON, PAYMENT_RATE"
+  },
+  {
+    "severity": "warning",
+    "check": "prediction_drift",
+    "message": "Evidently drift test on the score: Wasserstein distance (normed) 0.113 > 0.1"
+  }
+]

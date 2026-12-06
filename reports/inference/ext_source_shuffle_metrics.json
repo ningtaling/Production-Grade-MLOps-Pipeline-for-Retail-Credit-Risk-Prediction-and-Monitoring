@@ -1,0 +1,40 @@
+{
+  "tag": "ext_source_shuffle",
+  "input": "data/monitoring/ext_source_shuffle_test.csv",
+  "api_url": "http://localhost:8000",
+  "n_rows": 61502,
+  "run_at": "2026-12-06T21:41:28+00:00",
+  "model": {
+    "model_version": "xgb",
+    "estimator": "XGBClassifier",
+    "loaded_from": "joblib",
+    "model_uri": "models/xgb.joblib",
+    "threshold": 0.5,
+    "n_required_features": 597,
+    "library_versions": {
+      "python": "3.13.18",
+      "scikit-learn": "1.6.1",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "xgboost": "3.4.1"
+    }
+  },
+  "latency": {
+    "total_seconds": 30.85,
+    "rows_per_second": 1993.5,
+    "batch_size": 1000,
+    "n_batches": 62,
+    "batch_ms_p50": 492.7,
+    "batch_ms_p95": 588.5
+  },
+  "metrics": {
+    "roc_auc": 0.7061087552375267,
+    "ks": 0.3006608813652694,
+    "brier": 0.0708151695023537,
+    "gini": 0.4122175104750534,
+    "pr_auc": 0.1895381310860927,
+    "log_loss": 0.26138626992904207,
+    "mean_pred": 0.07342061280370883,
+    "base_rate": 0.08072908198107379
+  }
+}

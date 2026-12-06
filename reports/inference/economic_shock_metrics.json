@@ -1,0 +1,40 @@
+{
+  "tag": "economic_shock",
+  "input": "data/monitoring/economic_shock_test.csv",
+  "api_url": "http://localhost:8000",
+  "n_rows": 61502,
+  "run_at": "2026-12-06T21:40:35+00:00",
+  "model": {
+    "model_version": "xgb",
+    "estimator": "XGBClassifier",
+    "loaded_from": "joblib",
+    "model_uri": "models/xgb.joblib",
+    "threshold": 0.5,
+    "n_required_features": 597,
+    "library_versions": {
+      "python": "3.13.18",
+      "scikit-learn": "1.6.1",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "xgboost": "3.4.1"
+    }
+  },
+  "latency": {
+    "total_seconds": 32.19,
+    "rows_per_second": 1910.6,
+    "batch_size": 1000,
+    "n_batches": 62,
+    "batch_ms_p50": 518.6,
+    "batch_ms_p95": 613.1
+  },
+  "metrics": {
+    "roc_auc": 0.7810254693158635,
+    "ks": 0.4292475686456592,
+    "brier": 0.0662977369993695,
+    "gini": 0.562050938631727,
+    "pr_auc": 0.278304676545148,
+    "log_loss": 0.23946304310058097,
+    "mean_pred": 0.09164277746238113,
+    "base_rate": 0.08072908198107379
+  }
+}
