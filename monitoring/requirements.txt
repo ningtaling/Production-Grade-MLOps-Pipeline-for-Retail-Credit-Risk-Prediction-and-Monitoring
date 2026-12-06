@@ -1,0 +1,14 @@
+# Monitoring stage (monitoring/). Install in its own environment:
+#     python -m venv .venv-monitoring && source .venv-monitoring/bin/activate
+#     pip install -r monitoring/requirements.txt
+#
+# Evidently 0.7.x does not work with pandas 3 yet (it imports a pandas 2 internal), so this
+# environment pins pandas 2.x. The prediction API keeps its own pins in deployment/requirements.txt
+# and runs in Docker, so the two do not conflict.
+evidently==0.7.23
+pandas==2.3.3
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8
+requests>=2.31
+pytest>=8.0

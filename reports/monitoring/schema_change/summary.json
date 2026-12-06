@@ -1,0 +1,240 @@
+{
+  "tag": "schema_change",
+  "run_at": "2026-12-06T21:46:37+00:00",
+  "n_rows": 61502,
+  "n_reference_rows": 49950,
+  "thresholds": {
+    "drift_column_threshold": 0.1,
+    "drifted_share": 0.3,
+    "score_psi_warning": 0.1,
+    "score_psi_critical": 0.25,
+    "out_of_range_share": 0.01,
+    "missing_share_increase": 0.1,
+    "roc_auc_drop": 0.02,
+    "ks_drop": 0.03,
+    "brier_increase_rel": 0.1,
+    "mean_pd_shift_rel": 0.25
+  },
+  "schema": {
+    "ok": false,
+    "n_required": 597,
+    "missing_columns": [
+      "AMT_CREDIT",
+      "EXT_SOURCE_3"
+    ],
+    "unexpected_columns": [
+      "amt_credit"
+    ],
+    "non_numeric_columns": []
+  },
+  "api_probe": {
+    "reachable": true,
+    "status_code": 422,
+    "rejected": true,
+    "detail": {
+      "detail": {
+        "error": "missing_columns",
+        "message": "record 0 is missing 2 of 597 required features; send every feature in feature_metadata.json (use null for missing values)",
+        "record_index": 0,
+        "n_missing": 2,
+        "missing": [
+          "AMT_CREDIT",
+          "EXT_SOURCE_3"
+        ]
+      }
+    }
+  },
+  "data_quality": {
+    "EXT_SOURCE_MEAN": {
+      "reference_min": 1.67069e-05,
+      "reference_max": 0.863816,
+      "share_outside_reference": 1.62683629146399e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0005365679164905207,
+      "missing_share_reference": 0.0004004004004004004
+    },
+    "EXT_SOURCE_MAX": {
+      "reference_min": 1.67069e-05,
+      "reference_max": 0.946098,
+      "share_outside_reference": 3.25367258292798e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0005365679164905207,
+      "missing_share_reference": 0.0004004004004004004
+    },
+    "EXT_SOURCE_MIN": {
+      "reference_min": 1.31596e-06,
+      "reference_max": 0.855,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0005365679164905207,
+      "missing_share_reference": 0.0004004004004004004
+    },
+    "EXT_SOURCE_1": {
+      "reference_min": 0.0200579,
+      "reference_max": 0.946098,
+      "share_outside_reference": 0.00011152830960258746,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.5626321095248935,
+      "missing_share_reference": 0.5627027027027027
+    },
+    "EXT_SOURCE_2": {
+      "reference_min": 1.31596e-06,
+      "reference_max": 0.855,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0022275698351273128,
+      "missing_share_reference": 0.001961961961961962
+    },
+    "BURO_DEBT_CREDIT_RATIO_MAX": {
+      "reference_min": -0.00333333,
+      "reference_max": 10251.0,
+      "share_outside_reference": 7.845752505737206e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.1710350882898117,
+      "missing_share_reference": 0.1725125125125125
+    },
+    "BURO_DEBT_CREDIT_RATIO_MEAN": {
+      "reference_min": -155.213,
+      "reference_max": 1139.31,
+      "share_outside_reference": 3.922876252868603e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.1710350882898117,
+      "missing_share_reference": 0.1725125125125125
+    },
+    "CC_CNT_DRAWINGS_ATM_CURRENT_MEAN": {
+      "reference_min": 0.0,
+      "reference_max": 15.0,
+      "share_outside_reference": 8.23045267489712e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.8024454489284901,
+      "missing_share_reference": 0.8013613613613614
+    },
+    "GOODS_CREDIT_RATIO": {
+      "reference_min": 0.333333,
+      "reference_max": 6.66667,
+      "share_outside_reference": 3.254731566014093e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0008617605931514422,
+      "missing_share_reference": 0.000940940940940941
+    },
+    "PREV_NAME_CONTRACT_STATUS_REFUSED_MEAN": {
+      "reference_min": 0.0,
+      "reference_max": 1.0,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.05351045494455465,
+      "missing_share_reference": 0.053713713713713716
+    },
+    "PREV_APPROVED_AMT_DOWN_PAYMENT_SUM": {
+      "reference_min": 0.0,
+      "reference_max": 3071270.0,
+      "share_outside_reference": 1.7234544921841338e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.05656726610516731,
+      "missing_share_reference": 0.05673673673673674
+    },
+    "INSTAL_LATE_FLAG_MEAN": {
+      "reference_min": 0.0,
+      "reference_max": 1.0,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.052193424604077915,
+      "missing_share_reference": 0.051451451451451455
+    },
+    "CC_UTILIZATION_MEAN": {
+      "reference_min": -0.0108,
+      "reference_max": 2.1318,
+      "share_outside_reference": 5.846243788365975e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.7218789632857469,
+      "missing_share_reference": 0.7215015015015015
+    },
+    "DAYS_BIRTH": {
+      "reference_min": -25197.0,
+      "reference_max": -7678.0,
+      "share_outside_reference": 3.2519267666092156e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "AGE_YEARS": {
+      "reference_min": 21.0212,
+      "reference_max": 68.9856,
+      "share_outside_reference": 3.2519267666092156e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "DAYS_EMPLOYED": {
+      "reference_min": -16499.0,
+      "reference_max": -3.0,
+      "share_outside_reference": 9.928711848924721e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.18118109980163247,
+      "missing_share_reference": 0.1788988988988989
+    },
+    "AMT_INCOME_TOTAL": {
+      "reference_min": 26100.0,
+      "reference_max": 13500000.0,
+      "share_outside_reference": 1.6259633833046078e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "AMT_ANNUITY": {
+      "reference_min": 2052.0,
+      "reference_max": 230162.0,
+      "share_outside_reference": 1.6260162601626015e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 3.2519267666092156e-05,
+      "missing_share_reference": 0.0
+    },
+    "AMT_GOODS_PRICE": {
+      "reference_min": 45000.0,
+      "reference_max": 4050000.0,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0008617605931514422,
+      "missing_share_reference": 0.000940940940940941
+    },
+    "CREDIT_INCOME_RATIO": {
+      "reference_min": 0.103741,
+      "reference_max": 40.0,
+      "share_outside_reference": 3.2519267666092156e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "ANNUITY_INCOME_RATIO": {
+      "reference_min": 0.00712,
+      "reference_max": 1.3933,
+      "share_outside_reference": 3.252032520325203e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 3.2519267666092156e-05,
+      "missing_share_reference": 0.0
+    },
+    "PAYMENT_RATE": {
+      "reference_min": 0.0220726,
+      "reference_max": 0.124428,
+      "share_outside_reference": 1.6260162601626015e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 3.2519267666092156e-05,
+      "missing_share_reference": 0.0
+    },
+    "INCOME_PER_PERSON": {
+      "reference_min": 5142.86,
+      "reference_max": 6750000.0,
+      "share_outside_reference": 1.6259898213037187e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 1.6259633833046078e-05,
+      "missing_share_reference": 0.0
+    }
+  },
+  "note": "no API predictions for this batch: only schema and data-quality checks ran",
+  "status": "CRITICAL",
+  "n_alerts": {
+    "critical": 1,
+    "warning": 1,
+    "info": 1
+  }
+}

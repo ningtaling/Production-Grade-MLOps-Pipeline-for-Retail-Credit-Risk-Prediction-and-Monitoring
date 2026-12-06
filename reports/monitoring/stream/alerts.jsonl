@@ -1,0 +1,32 @@
+{"day": 1, "date": "2026-11-27", "phase": "original", "severity": "warning", "check": "data_drift", "message": "2/29 columns drifted: BURO_DEBT_CREDIT_RATIO_MAX, BURO_DEBT_CREDIT_RATIO_MEAN"}
+{"day": 5, "date": "2026-12-01", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "AMT_INCOME_TOTAL: 11.0% of rows outside the reference range [2.61e+04, 1.35e+07]"}
+{"day": 5, "date": "2026-12-01", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "CREDIT_INCOME_RATIO: 18.1% of rows outside the reference range [0.1037, 40]"}
+{"day": 5, "date": "2026-12-01", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "ANNUITY_INCOME_RATIO: 2.0% of rows outside the reference range [0.00712, 1.393]"}
+{"day": 5, "date": "2026-12-01", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "PAYMENT_RATE: 38.7% of rows outside the reference range [0.02207, 0.1244]"}
+{"day": 5, "date": "2026-12-01", "phase": "economic_shock", "severity": "warning", "check": "data_drift", "message": "7/29 columns drifted: AMT_CREDIT, AMT_INCOME_TOTAL, ANNUITY_INCOME_RATIO, CREDIT_INCOME_RATIO, GOODS_CREDIT_RATIO, INCOME_PER_PERSON, PAYMENT_RATE"}
+{"day": 5, "date": "2026-12-01", "phase": "economic_shock", "severity": "warning", "check": "prediction_drift", "message": "Evidently drift test on the score: Wasserstein distance (normed) 0.106 > 0.1"}
+{"day": 6, "date": "2026-12-02", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "AMT_INCOME_TOTAL: 11.3% of rows outside the reference range [2.61e+04, 1.35e+07]"}
+{"day": 6, "date": "2026-12-02", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "CREDIT_INCOME_RATIO: 17.6% of rows outside the reference range [0.1037, 40]"}
+{"day": 6, "date": "2026-12-02", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "ANNUITY_INCOME_RATIO: 2.1% of rows outside the reference range [0.00712, 1.393]"}
+{"day": 6, "date": "2026-12-02", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "PAYMENT_RATE: 38.9% of rows outside the reference range [0.02207, 0.1244]"}
+{"day": 6, "date": "2026-12-02", "phase": "economic_shock", "severity": "warning", "check": "data_drift", "message": "7/29 columns drifted: AMT_CREDIT, AMT_INCOME_TOTAL, ANNUITY_INCOME_RATIO, CREDIT_INCOME_RATIO, GOODS_CREDIT_RATIO, INCOME_PER_PERSON, PAYMENT_RATE"}
+{"day": 6, "date": "2026-12-02", "phase": "economic_shock", "severity": "warning", "check": "prediction_drift", "message": "Evidently drift test on the score: Wasserstein distance (normed) 0.108 > 0.1"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "GOODS_CREDIT_RATIO: 1.0% of rows outside the reference range [0.3333, 6.667]"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "AMT_INCOME_TOTAL: 11.7% of rows outside the reference range [2.61e+04, 1.35e+07]"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "CREDIT_INCOME_RATIO: 17.1% of rows outside the reference range [0.1037, 40]"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "ANNUITY_INCOME_RATIO: 2.0% of rows outside the reference range [0.00712, 1.393]"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "PAYMENT_RATE: 37.8% of rows outside the reference range [0.02207, 0.1244]"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "warning", "check": "data_quality", "message": "INCOME_PER_PERSON: 1.1% of rows outside the reference range [5143, 6.75e+06]"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "warning", "check": "data_drift", "message": "7/29 columns drifted: AMT_CREDIT, AMT_INCOME_TOTAL, ANNUITY_INCOME_RATIO, CREDIT_INCOME_RATIO, GOODS_CREDIT_RATIO, INCOME_PER_PERSON, PAYMENT_RATE"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "warning", "check": "prediction_drift", "message": "Evidently drift test on the score: Wasserstein distance (normed) 0.112 > 0.1"}
+{"day": 7, "date": "2026-12-03", "phase": "economic_shock", "severity": "critical", "check": "performance", "message": "ROC-AUC 0.7709 vs baseline 0.7939 (drop 0.0231 > 0.02)"}
+{"day": 8, "date": "2026-12-04", "phase": "ext_source_shuffle", "severity": "warning", "check": "prediction_drift", "message": "Evidently drift test on the score: Wasserstein distance (normed) 0.106 > 0.1"}
+{"day": 8, "date": "2026-12-04", "phase": "ext_source_shuffle", "severity": "critical", "check": "performance", "message": "ROC-AUC 0.7052 vs baseline 0.7939 (drop 0.0887 > 0.02)"}
+{"day": 8, "date": "2026-12-04", "phase": "ext_source_shuffle", "severity": "warning", "check": "performance", "message": "KS 0.3185 vs baseline 0.4488"}
+{"day": 9, "date": "2026-12-05", "phase": "ext_source_shuffle", "severity": "warning", "check": "prediction_drift", "message": "Evidently drift test on the score: Wasserstein distance (normed) 0.114 > 0.1"}
+{"day": 9, "date": "2026-12-05", "phase": "ext_source_shuffle", "severity": "critical", "check": "performance", "message": "ROC-AUC 0.6828 vs baseline 0.7939 (drop 0.1111 > 0.02)"}
+{"day": 9, "date": "2026-12-05", "phase": "ext_source_shuffle", "severity": "warning", "check": "performance", "message": "KS 0.2502 vs baseline 0.4488"}
+{"day": 9, "date": "2026-12-05", "phase": "ext_source_shuffle", "severity": "warning", "check": "performance", "message": "Brier 0.0735 vs baseline 0.0651 (+13%)"}
+{"day": 10, "date": "2026-12-06", "phase": "ext_source_shuffle", "severity": "warning", "check": "prediction_drift", "message": "Evidently drift test on the score: Wasserstein distance (normed) 0.129 > 0.1"}
+{"day": 10, "date": "2026-12-06", "phase": "ext_source_shuffle", "severity": "critical", "check": "performance", "message": "ROC-AUC 0.7066 vs baseline 0.7939 (drop 0.0873 > 0.02)"}
+{"day": 10, "date": "2026-12-06", "phase": "ext_source_shuffle", "severity": "warning", "check": "performance", "message": "KS 0.3140 vs baseline 0.4488"}

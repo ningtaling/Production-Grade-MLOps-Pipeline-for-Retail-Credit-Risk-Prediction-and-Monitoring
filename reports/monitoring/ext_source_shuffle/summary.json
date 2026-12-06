@@ -1,0 +1,453 @@
+{
+  "tag": "ext_source_shuffle",
+  "run_at": "2026-12-06T21:45:44+00:00",
+  "n_rows": 61502,
+  "n_reference_rows": 49950,
+  "thresholds": {
+    "drift_column_threshold": 0.1,
+    "drifted_share": 0.3,
+    "score_psi_warning": 0.1,
+    "score_psi_critical": 0.25,
+    "out_of_range_share": 0.01,
+    "missing_share_increase": 0.1,
+    "roc_auc_drop": 0.02,
+    "ks_drop": 0.03,
+    "brier_increase_rel": 0.1,
+    "mean_pd_shift_rel": 0.25
+  },
+  "schema": {
+    "ok": true,
+    "n_required": 597,
+    "missing_columns": [],
+    "unexpected_columns": [],
+    "non_numeric_columns": []
+  },
+  "data_quality": {
+    "EXT_SOURCE_MEAN": {
+      "reference_min": 1.67069e-05,
+      "reference_max": 0.863816,
+      "share_outside_reference": 1.62683629146399e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0005365679164905207,
+      "missing_share_reference": 0.0004004004004004004
+    },
+    "EXT_SOURCE_MAX": {
+      "reference_min": 1.67069e-05,
+      "reference_max": 0.946098,
+      "share_outside_reference": 3.25367258292798e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0005365679164905207,
+      "missing_share_reference": 0.0004004004004004004
+    },
+    "EXT_SOURCE_MIN": {
+      "reference_min": 1.31596e-06,
+      "reference_max": 0.855,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0005365679164905207,
+      "missing_share_reference": 0.0004004004004004004
+    },
+    "EXT_SOURCE_1": {
+      "reference_min": 0.0200579,
+      "reference_max": 0.946098,
+      "share_outside_reference": 0.00011152830960258746,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.5626321095248935,
+      "missing_share_reference": 0.5627027027027027
+    },
+    "EXT_SOURCE_2": {
+      "reference_min": 1.31596e-06,
+      "reference_max": 0.855,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0022275698351273128,
+      "missing_share_reference": 0.001961961961961962
+    },
+    "EXT_SOURCE_3": {
+      "reference_min": 0.000527265,
+      "reference_max": 0.887664,
+      "share_outside_reference": 2.029879831113998e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.1989853988488179,
+      "missing_share_reference": 0.20184184184184184
+    },
+    "BURO_DEBT_CREDIT_RATIO_MAX": {
+      "reference_min": -0.00333333,
+      "reference_max": 10251.0,
+      "share_outside_reference": 7.845752505737206e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.1710350882898117,
+      "missing_share_reference": 0.1725125125125125
+    },
+    "BURO_DEBT_CREDIT_RATIO_MEAN": {
+      "reference_min": -155.213,
+      "reference_max": 1139.31,
+      "share_outside_reference": 3.922876252868603e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.1710350882898117,
+      "missing_share_reference": 0.1725125125125125
+    },
+    "CC_CNT_DRAWINGS_ATM_CURRENT_MEAN": {
+      "reference_min": 0.0,
+      "reference_max": 15.0,
+      "share_outside_reference": 8.23045267489712e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.8024454489284901,
+      "missing_share_reference": 0.8013613613613614
+    },
+    "GOODS_CREDIT_RATIO": {
+      "reference_min": 0.333333,
+      "reference_max": 6.66667,
+      "share_outside_reference": 3.254731566014093e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0008617605931514422,
+      "missing_share_reference": 0.000940940940940941
+    },
+    "PREV_NAME_CONTRACT_STATUS_REFUSED_MEAN": {
+      "reference_min": 0.0,
+      "reference_max": 1.0,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.05351045494455465,
+      "missing_share_reference": 0.053713713713713716
+    },
+    "PREV_APPROVED_AMT_DOWN_PAYMENT_SUM": {
+      "reference_min": 0.0,
+      "reference_max": 3071270.0,
+      "share_outside_reference": 1.7234544921841338e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.05656726610516731,
+      "missing_share_reference": 0.05673673673673674
+    },
+    "INSTAL_LATE_FLAG_MEAN": {
+      "reference_min": 0.0,
+      "reference_max": 1.0,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.052193424604077915,
+      "missing_share_reference": 0.051451451451451455
+    },
+    "CC_UTILIZATION_MEAN": {
+      "reference_min": -0.0108,
+      "reference_max": 2.1318,
+      "share_outside_reference": 5.846243788365975e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.7218789632857469,
+      "missing_share_reference": 0.7215015015015015
+    },
+    "DAYS_BIRTH": {
+      "reference_min": -25197.0,
+      "reference_max": -7678.0,
+      "share_outside_reference": 3.2519267666092156e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "AGE_YEARS": {
+      "reference_min": 21.0212,
+      "reference_max": 68.9856,
+      "share_outside_reference": 3.2519267666092156e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "DAYS_EMPLOYED": {
+      "reference_min": -16499.0,
+      "reference_max": -3.0,
+      "share_outside_reference": 9.928711848924721e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.18118109980163247,
+      "missing_share_reference": 0.1788988988988989
+    },
+    "AMT_INCOME_TOTAL": {
+      "reference_min": 26100.0,
+      "reference_max": 13500000.0,
+      "share_outside_reference": 1.6259633833046078e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "AMT_CREDIT": {
+      "reference_min": 45000.0,
+      "reference_max": 4050000.0,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "AMT_ANNUITY": {
+      "reference_min": 2052.0,
+      "reference_max": 230162.0,
+      "share_outside_reference": 1.6260162601626015e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 3.2519267666092156e-05,
+      "missing_share_reference": 0.0
+    },
+    "AMT_GOODS_PRICE": {
+      "reference_min": 45000.0,
+      "reference_max": 4050000.0,
+      "share_outside_reference": 0.0,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0008617605931514422,
+      "missing_share_reference": 0.000940940940940941
+    },
+    "CREDIT_INCOME_RATIO": {
+      "reference_min": 0.103741,
+      "reference_max": 40.0,
+      "share_outside_reference": 3.2519267666092156e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 0.0,
+      "missing_share_reference": 0.0
+    },
+    "ANNUITY_INCOME_RATIO": {
+      "reference_min": 0.00712,
+      "reference_max": 1.3933,
+      "share_outside_reference": 3.252032520325203e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 3.2519267666092156e-05,
+      "missing_share_reference": 0.0
+    },
+    "PAYMENT_RATE": {
+      "reference_min": 0.0220726,
+      "reference_max": 0.124428,
+      "share_outside_reference": 1.6260162601626015e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 3.2519267666092156e-05,
+      "missing_share_reference": 0.0
+    },
+    "INCOME_PER_PERSON": {
+      "reference_min": 5142.86,
+      "reference_max": 6750000.0,
+      "share_outside_reference": 1.6259898213037187e-05,
+      "share_rule_violations": 0.0,
+      "missing_share": 1.6259633833046078e-05,
+      "missing_share_reference": 0.0
+    }
+  },
+  "data_drift": {
+    "n_columns": 29,
+    "n_drifted": 0,
+    "share_drifted": 0.0,
+    "drifted_columns": [],
+    "score_drift": {
+      "method": "Wasserstein distance (normed)",
+      "value": 0.11333144157912965,
+      "threshold": 0.1,
+      "drifted": true
+    },
+    "per_column": {
+      "EXT_SOURCE_MEAN": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.01053740867386715,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "EXT_SOURCE_MAX": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.01134962216887923,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "EXT_SOURCE_MIN": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.006468960598926333,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "EXT_SOURCE_1": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.009111693286003737,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "EXT_SOURCE_2": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.008438234313911148,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "EXT_SOURCE_3": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.01039087666975745,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "BURO_DEBT_CREDIT_RATIO_MAX": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.011792251302682043,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "BURO_DEBT_CREDIT_RATIO_MEAN": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.020085888077171484,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "CC_CNT_DRAWINGS_ATM_CURRENT_MEAN": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.012499902767906634,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "GOODS_CREDIT_RATIO": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.00823130223978298,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "PREV_NAME_CONTRACT_STATUS_REFUSED_MEAN": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.008676456187437849,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "PREV_APPROVED_AMT_DOWN_PAYMENT_SUM": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.007319302003205319,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "INSTAL_LATE_FLAG_MEAN": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.007813953942829955,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "CC_UTILIZATION_MEAN": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.008675321024479968,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "DAYS_BIRTH": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.0041586627737579835,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "AGE_YEARS": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.004158659621468722,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "DAYS_EMPLOYED": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.010645533139524765,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "AMT_INCOME_TOTAL": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.011670919340736106,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "AMT_CREDIT": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.008087716157927399,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "AMT_ANNUITY": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.009742688631506156,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "AMT_GOODS_PRICE": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.007761815403546666,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "CREDIT_INCOME_RATIO": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.01630504065168257,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "ANNUITY_INCOME_RATIO": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.011846358954523819,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "PAYMENT_RATE": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.00868274960212203,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "INCOME_PER_PERSON": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.009741240610261439,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "score": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.11333144157912965,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      "NAME_EDUCATION_TYPE": {
+        "method": "Jensen-Shannon distance",
+        "value": 0.0050663765196684975,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "CODE_GENDER": {
+        "method": "Jensen-Shannon distance",
+        "value": 0.002231269500899789,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "NAME_CONTRACT_TYPE": {
+        "method": "Jensen-Shannon distance",
+        "value": 0.005852937596658731,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "NAME_INCOME_TYPE": {
+        "method": "Jensen-Shannon distance",
+        "value": 0.007118371557995077,
+        "threshold": 0.1,
+        "drifted": false
+      }
+    }
+  },
+  "prediction_drift": {
+    "score_psi": 0.03831027348222533,
+    "mean_pd_reference": 0.08076202803364559,
+    "mean_pd_current": 0.0734206128037088,
+    "mean_pd_shift_rel": -0.09090181869725134,
+    "evidently_score_drift": {
+      "method": "Wasserstein distance (normed)",
+      "value": 0.11333144157912965,
+      "threshold": 0.1,
+      "drifted": true
+    }
+  },
+  "performance": {
+    "roc_auc": 0.7061087552375267,
+    "ks": 0.3006608813652694,
+    "brier": 0.0708151695023537,
+    "gini": 0.4122175104750534,
+    "mean_pred": 0.0734206128037088,
+    "base_rate": 0.08072908198107379,
+    "share_above_threshold": 0.002243829468960359
+  },
+  "baseline_performance": {
+    "roc_auc": 0.7939306062008855,
+    "ks": 0.4487968443732835,
+    "brier": 0.06511051823400883
+  },
+  "status": "CRITICAL",
+  "n_alerts": {
+    "critical": 1,
+    "warning": 2,
+    "info": 0
+  }
+}

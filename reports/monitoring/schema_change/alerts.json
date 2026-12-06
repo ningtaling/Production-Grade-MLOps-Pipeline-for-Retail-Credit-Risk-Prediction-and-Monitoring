@@ -1,0 +1,17 @@
+[
+  {
+    "severity": "critical",
+    "check": "schema",
+    "message": "2 required column(s) missing ['AMT_CREDIT', 'EXT_SOURCE_3']; non-numeric: []"
+  },
+  {
+    "severity": "info",
+    "check": "api_contract",
+    "message": "deployed API answered HTTP 422 (rejected, nothing was scored)"
+  },
+  {
+    "severity": "warning",
+    "check": "schema",
+    "message": "unexpected column(s) ['amt_credit']"
+  }
+]
