@@ -1,0 +1,14 @@
+[
+  {
+    "family": "Gradient-boosted trees",
+    "best_cv_roc_auc": 0.7673
+  },
+  {
+    "family": "Linear (logistic regression)",
+    "best_cv_roc_auc": 0.7584
+  },
+  {
+    "family": "Bagged trees",
+    "best_cv_roc_auc": 0.7345
+  }
+]

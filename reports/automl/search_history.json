@@ -1,0 +1,35 @@
+{
+  "note": "New overall bests from flaml.log (learner, wall-clock seconds, CV ROC-AUC); full log is in the team Drive folder credit-risk-mlops/automl/",
+  "history": [
+    [
+      "lgbm",
+      15.74,
+      0.71029
+    ],
+    [
+      "lgbm",
+      35.77,
+      0.71176
+    ],
+    [
+      "lgbm",
+      57.06,
+      0.72314
+    ],
+    [
+      "lgbm",
+      73.8,
+      0.74266
+    ],
+    [
+      "lgbm",
+      95.24,
+      0.75741
+    ],
+    [
+      "lgbm",
+      139.95,
+      0.76727
+    ]
+  ]
+}

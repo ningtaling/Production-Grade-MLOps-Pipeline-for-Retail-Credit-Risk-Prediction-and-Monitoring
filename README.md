@@ -42,6 +42,19 @@ problems and performance decay.
 | Logistic Regression (baseline) | 0.7740 ± 0.0014 | 0.7772 | 0.5544 | 0.4199 | 0.2648 | 0.0667 |
 | **XGBoost (champion)** | **0.7903 ± 0.0027** | **0.7939** | **0.5879** | **0.4488** | **0.2973** | **0.0651** |
 
+**AutoML (FLAML, 50,000-row stratified train sample, 3-fold CV, 10-minute budget)** chose the model family:
+
+| Rank | Learner | Family | Best CV ROC-AUC |
+|---|---|---|---|
+| 1 | LightGBM | Gradient-boosted trees | 0.7673 |
+| 2 | L1 logistic regression | Linear | 0.7584 |
+| 3 | Random forest | Bagged trees | 0.7345 |
+| 4 | Extra trees | Bagged trees | 0.7327 |
+| 5 | XGBoost | Gradient-boosted trees | 0.7225 |
+
+Gradient-boosted trees came out on top, so the final challenger is a boosted-tree model (XGBoost), tuned on the
+full training data (CV ROC-AUC 0.7903, above every AutoML candidate). Details: [`reports/automl/`](reports/automl/).
+
 **Deployment:** the Docker API reproduces the offline scores on all 61,502 test rows
 (max |API − offline| = 3e-08, ROC-AUC 0.7939), at about 2,000 rows/s.
 
@@ -89,7 +102,9 @@ pip install -r requirements.txt
 python src/preprocessing.py                  # ~5 min, 8–12 GB RAM (--nrows 50000 for a quick run)
 
 # 2. Train
+python src/automl.py --mlflow                # AutoML (FLAML): compare algorithm families, ~12 min
 python src/train.py --cv 3                   # LR + XGBoost; add --mlflow to log runs, then `mlflow ui`
+python src/register_model.py                 # register the champion in the MLflow Model Registry
 
 # 3. Deploy
 cp models/xgb.joblib deployment/model/model.joblib
@@ -121,12 +136,15 @@ pytest tests/ -q        # API contract tests + 14 monitoring tests (run on synth
 ├── notebooks/            # EDA, Colab runner, preprocessing log
 ├── src/
 │   ├── preprocessing.py  # stage 1: joins, cleaning, feature engineering, split, preprocessor
-│   └── train.py          # stage 2: LR / XGBoost / DT, CV, test metrics, MLflow logging
+│   ├── automl.py         # stage 2a: FLAML AutoML to choose the algorithm family
+│   ├── train.py          # stage 2b: LR / XGBoost / DT, CV, test metrics, MLflow logging
+│   └── register_model.py # stage 2c: register the champion in the MLflow Model Registry
 ├── deployment/           # stage 3: FastAPI app, Dockerfile, inference client
 ├── monitoring/           # stage 4: reference profile, drift scenarios, checks, stream simulation
 ├── tests/                # pytest suites + synthetic data generator
 └── reports/
     ├── figures/          # EDA plots
+    ├── automl/           # AutoML leaderboard, best configs, search plots
     ├── inference/        # API metrics per scenario
     └── monitoring/       # summaries, alerts, dashboard, comparison table
 ```
@@ -158,6 +176,33 @@ python src/train.py --sample 50000 --cv 3   # quick dev run
 - Outputs in `models/`: `lr.joblib`, `xgb.joblib` (full pipelines on raw `test.csv` columns), `metrics.json`,
   `test_predictions.csv`, `figures/`.
 
+### AutoML: choosing the algorithm family
+
+`src/automl.py` runs FLAML on a 50,000-row stratified sample of the **train** split (the test set is not
+used) with the same preprocessing as the LR baseline. It searches five learners under a fixed time budget,
+scored by 3-fold CV ROC-AUC: LightGBM and XGBoost (gradient-boosted trees), random forest and extra trees
+(bagged trees), and L1 logistic regression (linear). Outputs in `reports/automl/`: `leaderboard.json`
+(best CV ROC-AUC, trials and search time per learner), `family_summary.json`, `best_configs.json`,
+`search_history.json`, `automl_leaderboard.png`, `automl_search_progress.png`; with `--mlflow` the search
+is also an MLflow run. The full FLAML trial log and the MLflow store are in the team Drive folder
+`credit-risk-mlops/automl/`.
+
+The leaderboard picks the family; `src/train.py` then trains the final models on the full training data.
+Within the budget XGBoost got only 4 trials (vs. 15 for LightGBM), so its AutoML score understates the
+family; the fully tuned XGBoost reaches CV ROC-AUC 0.7903. The search ran 826 s for a 600 s budget because
+FLAML lets the running trial finish. AutoML does not create or replace any model used downstream.
+FLAML is installed without the `[automl]` extra, because that extra pins `xgboost<3` and would conflict with
+the xgboost version the deployed model was trained with.
+
+### Model registry
+
+```bash
+python src/register_model.py                 # registers models/xgb.joblib as home-credit-pd, alias "champion"
+```
+
+The registered model is the same fitted pipeline the API serves (nothing is retrained), with its test
+metrics attached. The API can load it with `MODEL_URI=models:/home-credit-pd@champion`.
+
 ## Limitations and future work
 
 - **Validation:** no out-of-time validation is possible on this dataset; XGBoost's tree count is chosen on a
@@ -173,6 +218,6 @@ python src/train.py --sample 50000 --cv 3   # quick dev run
 | Member | Responsibility |
 |---|---|
 | **Ning** | Data engineering & EDA (`src/preprocessing.py`, `notebooks/`, `data/`) |
-| **Rebecca** | Model training & experiment tracking (`src/train.py`) |
+| **Rebecca** | AutoML, model training, experiment tracking & model registry (`src/automl.py`, `src/train.py`, `src/register_model.py`) |
 | **Mike** | Deployment & inference (`deployment/`, `tests/test_api.py`) |
 | **Rita** | Production monitoring & drift simulation (`monitoring/`, `tests/test_monitoring.py`) |
