@@ -55,6 +55,16 @@ problems and performance decay.
 Gradient-boosted trees came out on top, so the final challenger is a boosted-tree model (XGBoost), tuned on the
 full training data (CV ROC-AUC 0.7903, above every AutoML candidate). Details: [`reports/automl/`](reports/automl/).
 
+**LightGBM vs XGBoost on the full training data** (same preprocessing, early-stopping slice and 3 CV folds):
+
+| Model | CV ROC-AUC | Test ROC-AUC | Test KS | Test Brier |
+|---|---|---|---|---|
+| **XGBoost (champion)** | **0.7903 ± 0.0027** | **0.7939** | **0.4488** | **0.0651** |
+| LightGBM | 0.7895 ± 0.0027 | 0.7932 | 0.4449 | 0.0651 |
+
+The CV gap (0.0008) is well inside one fold standard deviation, so the two are effectively tied and XGBoost
+stays the champion. Details: [`reports/lgbm_vs_xgb/`](reports/lgbm_vs_xgb/).
+
 **Deployment:** the Docker API reproduces the offline scores on all 61,502 test rows
 (max |API − offline| = 3e-08, ROC-AUC 0.7939), at about 2,000 rows/s.
 
@@ -104,6 +114,7 @@ python src/preprocessing.py                  # ~5 min, 8–12 GB RAM (--nrows 50
 # 2. Train
 python src/automl.py --mlflow                # AutoML (FLAML): compare algorithm families, ~12 min
 python src/train.py --cv 3                   # LR + XGBoost; add --mlflow to log runs, then `mlflow ui`
+python src/compare_lgbm.py --mlflow          # LightGBM on the full train split, same folds as XGBoost
 python src/register_model.py                 # register the champion in the MLflow Model Registry
 
 # 3. Deploy
@@ -138,6 +149,7 @@ pytest tests/ -q        # API contract tests + 14 monitoring tests (run on synth
 │   ├── preprocessing.py  # stage 1: joins, cleaning, feature engineering, split, preprocessor
 │   ├── automl.py         # stage 2a: FLAML AutoML to choose the algorithm family
 │   ├── train.py          # stage 2b: LR / XGBoost / DT, CV, test metrics, MLflow logging
+│   ├── compare_lgbm.py   # stage 2b: full-data LightGBM vs the XGBoost champion (same CV folds)
 │   └── register_model.py # stage 2c: register the champion in the MLflow Model Registry
 ├── deployment/           # stage 3: FastAPI app, Dockerfile, inference client
 ├── monitoring/           # stage 4: reference profile, drift scenarios, checks, stream simulation
@@ -145,6 +157,7 @@ pytest tests/ -q        # API contract tests + 14 monitoring tests (run on synth
 └── reports/
     ├── figures/          # EDA plots
     ├── automl/           # AutoML leaderboard, best configs, search plots
+    ├── lgbm_vs_xgb/      # full-data LightGBM vs XGBoost comparison
     ├── inference/        # API metrics per scenario
     └── monitoring/       # summaries, alerts, dashboard, comparison table
 ```
@@ -189,7 +202,9 @@ is also an MLflow run. The full FLAML trial log and the MLflow store are in the 
 
 The leaderboard picks the family; `src/train.py` then trains the final models on the full training data.
 Within the budget XGBoost got only 4 trials (vs. 15 for LightGBM), so its AutoML score understates the
-family; the fully tuned XGBoost reaches CV ROC-AUC 0.7903. The search ran 826 s for a 600 s budget because
+family; the fully tuned XGBoost reaches CV ROC-AUC 0.7903. Because AutoML ran on a sample with a short
+budget, `src/compare_lgbm.py` then trains LightGBM on the full training split with the same folds as
+XGBoost: CV ROC-AUC 0.7895 vs 0.7903, a tie within fold noise, so the champion is unchanged. The search ran 826 s for a 600 s budget because
 FLAML lets the running trial finish. AutoML does not create or replace any model used downstream.
 FLAML is installed without the `[automl]` extra, because that extra pins `xgboost<3` and would conflict with
 the xgboost version the deployed model was trained with.
@@ -218,6 +233,6 @@ metrics attached. The API can load it with `MODEL_URI=models:/home-credit-pd@cha
 | Member | Responsibility |
 |---|---|
 | **Ning** | Data engineering & EDA (`src/preprocessing.py`, `notebooks/`, `data/`) |
-| **Rebecca** | AutoML, model training, experiment tracking & model registry (`src/automl.py`, `src/train.py`, `src/register_model.py`) |
+| **Rebecca** | AutoML, model training, experiment tracking & model registry (`src/automl.py`, `src/train.py`, `src/compare_lgbm.py`, `src/register_model.py`) |
 | **Mike** | Deployment & inference (`deployment/`, `tests/test_api.py`) |
 | **Rita** | Production monitoring & drift simulation (`monitoring/`, `tests/test_monitoring.py`) |
