@@ -1,8 +1,10 @@
 """
 Register the trained champion model in the MLflow Model Registry (assignment step #4).
 
-Takes the fitted pipeline produced by `src/train.py` (default `models/xgb.joblib`),
-logs it as an MLflow model together with its test metrics, registers it under a
+Takes the champion chosen by `src/select_model.py` (read from
+`reports/model_selection/leaderboard.json`; falls back to the champion in
+`models/metrics.json`), logs `models/<champion>.joblib` as an MLflow model together with
+its metrics, registers it under a
 model name and points the `champion` alias at the new version. Nothing is retrained:
 the registered model is byte-for-byte the pipeline the deployment already serves.
 
@@ -12,7 +14,7 @@ The deployment API can then load it by name (see deployment/README.md):
 
 Usage
 -----
-    python src/register_model.py                                   # models/xgb.joblib -> home-credit-pd
+    python src/register_model.py                                   # champion -> home-credit-pd
     python src/register_model.py --model models/lr.joblib --name home-credit-pd-baseline --alias baseline
     mlflow ui                                                      # open the "Models" tab
 """
@@ -29,7 +31,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", type=Path, default=PROJECT_ROOT / "models" / "xgb.joblib")
+    ap.add_argument("--model", type=Path, default=None,
+                    help="fitted pipeline to register (default: models/<champion>.joblib)")
+    ap.add_argument("--selection", type=Path,
+                    default=PROJECT_ROOT / "reports" / "model_selection" / "leaderboard.json")
     ap.add_argument("--metrics", type=Path, default=PROJECT_ROOT / "models" / "metrics.json")
     ap.add_argument("--name", default="home-credit-pd", help="registered model name")
     ap.add_argument("--alias", default="champion", help="alias to point at the new version")
@@ -39,6 +44,15 @@ def main():
     import mlflow
     import mlflow.sklearn
     from mlflow import MlflowClient
+
+    if args.model is None:
+        champion = None
+        if args.selection.exists():
+            champion = json.loads(args.selection.read_text()).get("champion")
+        if champion is None and args.metrics.exists():
+            champion = json.loads(args.metrics.read_text()).get("champion")
+        args.model = PROJECT_ROOT / "models" / f"{champion or 'xgb'}.joblib"
+        print(f"Champion: {champion or 'xgb (default)'} -> {args.model}")
 
     pipe = joblib.load(args.model)
     model_key = args.model.stem  # "xgb" or "lr", the key used in metrics.json
