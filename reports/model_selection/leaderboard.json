@@ -1,0 +1,87 @@
+{
+  "protocol": {
+    "cv_folds": 3,
+    "seed": 42,
+    "n_train": 246005,
+    "selection_metric": "cv_roc_auc_mean",
+    "identical_folds": true
+  },
+  "candidate_screen": {
+    "baseline": "lr",
+    "baseline_family": "Linear",
+    "challenger_families": [
+      "Gradient-boosted trees"
+    ],
+    "challengers": [
+      "lgbm",
+      "xgb"
+    ],
+    "family_best_automl_auc": {
+      "Gradient-boosted trees": 0.7673,
+      "Linear": 0.7584,
+      "Bagged trees": 0.7345
+    },
+    "source": "reports/automl/leaderboard.json",
+    "shortlist": [
+      "lr",
+      "lgbm",
+      "xgb"
+    ]
+  },
+  "leaderboard": [
+    {
+      "name": "xgb",
+      "label": "XGBoost",
+      "family": "Gradient-boosted trees",
+      "cv_roc_auc_mean": 0.7902719420170926,
+      "cv_roc_auc_std": 0.002739372695219669,
+      "n_estimators": 656,
+      "role": "challenger",
+      "rank": 1,
+      "gap_to_champion": 0
+    },
+    {
+      "name": "lgbm",
+      "label": "LightGBM",
+      "family": "Gradient-boosted trees",
+      "cv_roc_auc_mean": 0.7894625054189387,
+      "cv_roc_auc_std": 0.0026568674182815143,
+      "n_estimators": 482,
+      "role": "challenger",
+      "rank": 2,
+      "gap_to_champion": -0.000809436598153912
+    },
+    {
+      "name": "lr",
+      "label": "Logistic regression",
+      "family": "Linear",
+      "cv_roc_auc_mean": 0.7739611146234856,
+      "cv_roc_auc_std": 0.0013977381462445672,
+      "n_estimators": null,
+      "role": "baseline",
+      "rank": 3,
+      "gap_to_champion": -0.016310827393607008
+    }
+  ],
+  "best_challenger": "xgb",
+  "champion_beats_baseline": true,
+  "champion": "xgb",
+  "screen_check": [
+    {
+      "name": "rf",
+      "label": "Random forest",
+      "family": "Bagged trees",
+      "cv_roc_auc_mean": 0.763445582597738,
+      "cv_roc_auc_std": 0.004092350080206663,
+      "screened_out": true
+    },
+    {
+      "name": "et",
+      "label": "Extra trees",
+      "family": "Bagged trees",
+      "cv_roc_auc_mean": 0.7563747655223598,
+      "cv_roc_auc_std": 0.003755044981817946,
+      "screened_out": true
+    }
+  ]
+}

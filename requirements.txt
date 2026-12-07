@@ -11,6 +11,10 @@ kaggle
 # Model training
 xgboost>=2.0
 mlflow>=2.10
+# AutoML (src/automl.py). Not flaml[automl]: that extra pins xgboost<3, which would
+# conflict with the xgboost version the deployed model was trained with.
+flaml>=2.1
+lightgbm>=4.0
 # Deployment & inference (see deployment/README.md; the Docker image uses deployment/requirements.txt)
 fastapi>=0.110
 uvicorn[standard]>=0.29

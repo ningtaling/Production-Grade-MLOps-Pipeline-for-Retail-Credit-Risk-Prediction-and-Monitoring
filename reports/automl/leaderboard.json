@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "sample_rows": 50000,
+    "time_budget_s": 600,
+    "elapsed_s": 825.7,
+    "cv_folds": 3,
+    "metric": "roc_auc",
+    "seed": 42,
+    "estimators": [
+      "lgbm",
+      "xgboost",
+      "rf",
+      "extra_tree",
+      "lrl1"
+    ],
+    "n_features_after_encoding": 686,
+    "best_learner": "lgbm",
+    "best_cv_roc_auc": 0.7673
+  },
+  "leaderboard": [
+    {
+      "rank": 1,
+      "learner": "lgbm",
+      "label": "LightGBM",
+      "family": "Gradient-boosted trees",
+      "best_cv_roc_auc": 0.7673,
+      "n_trials": 15,
+      "search_time_s": 456.6
+    },
+    {
+      "rank": 2,
+      "learner": "lrl1",
+      "label": "L1 logistic regression",
+      "family": "Linear (logistic regression)",
+      "best_cv_roc_auc": 0.7584,
+      "n_trials": 1,
+      "search_time_s": 221.2
+    },
+    {
+      "rank": 3,
+      "learner": "rf",
+      "label": "Random forest",
+      "family": "Bagged trees",
+      "best_cv_roc_auc": 0.7345,
+      "n_trials": 9,
+      "search_time_s": 66.1
+    },
+    {
+      "rank": 4,
+      "learner": "extra_tree",
+      "label": "Extra trees",
+      "family": "Bagged trees",
+      "best_cv_roc_auc": 0.7327,
+      "n_trials": 9,
+      "search_time_s": 25.1
+    },
+    {
+      "rank": 5,
+      "learner": "xgboost",
+      "label": "XGBoost",
+      "family": "Gradient-boosted trees",
+      "best_cv_roc_auc": 0.7225,
+      "n_trials": 4,
+      "search_time_s": 43.1
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "lr": {
+    "metrics": {
+      "cv_roc_auc_mean": 0.7739611146234856,
+      "cv_gini_mean": 0.5479222292469711,
+      "cv_ks_mean": 0.41445162199201424,
+      "cv_pr_auc_mean": 0.25422860373674133,
+      "cv_brier_mean": 0.06715482510408431,
+      "cv_log_loss_mean": 0.24299073092399026,
+      "cv_mean_pred_mean": 0.080827551005084,
+      "cv_base_rate_mean": 0.08073006646473174,
+      "cv_roc_auc_std": 0.0013977381462445672,
+      "cv_gini_std": 0.002795476292489134,
+      "cv_ks_std": 0.003286565337723378,
+      "cv_pr_auc_std": 0.004899229617676448,
+      "cv_brier_std": 0.00021289086439777287,
+      "cv_log_loss_std": 0.0005688502434810074,
+      "cv_mean_pred_std": 0.0002445306744621644,
+      "cv_base_rate_std": 5.683996065677607e-07
+    },
+    "n_estimators": null,
+    "source": "src/train.py",
+    "signature": "0c4acecb488b"
+  },
+  "xgb": {
+    "metrics": {
+      "cv_roc_auc_mean": 0.7902719420170926,
+      "cv_gini_mean": 0.5805438840341853,
+      "cv_ks_mean": 0.4399489376912135,
+      "cv_pr_auc_mean": 0.2815471858442676,
+      "cv_brier_mean": 0.06582088462265305,
+      "cv_log_loss_mean": 0.23626816351203792,
+      "cv_mean_pred_mean": 0.07971351446808775,
+      "cv_base_rate_mean": 0.08073006646473174,
+      "cv_roc_auc_std": 0.002739372695219669,
+      "cv_gini_std": 0.005478745390439338,
+      "cv_ks_std": 0.007111694503300828,
+      "cv_pr_auc_std": 0.005504587792002591,
+      "cv_brier_std": 0.0002385399081667106,
+      "cv_log_loss_std": 0.0007664031550483408,
+      "cv_mean_pred_std": 0.00017139129400077637,
+      "cv_base_rate_std": 5.683996065677607e-07
+    },
+    "n_estimators": 656,
+    "source": "src/train.py",
+    "signature": "5e264da5de48"
+  },
+  "lgbm": {
+    "metrics": {
+      "cv_roc_auc_mean": 0.7894625054189387,
+      "cv_roc_auc_std": 0.0026568674182815143
+    },
+    "n_estimators": 482,
+    "source": "full-data CV run with these exact settings and folds",
+    "signature": "790c7fb658d7"
+  },
+  "rf": {
+    "metrics": {
+      "cv_roc_auc_mean": 0.763445582597738,
+      "cv_gini_mean": 0.5268911651954759,
+      "cv_ks_mean": 0.3969874998402278,
+      "cv_pr_auc_mean": 0.24804554721241145,
+      "cv_brier_mean": 0.06828449791829855,
+      "cv_log_loss_mean": 0.24749673522718296,
+      "cv_mean_pred_mean": 0.08101847895815376,
+      "cv_base_rate_mean": 0.08073006646473174,
+      "cv_roc_auc_std": 0.004092350080206663,
+      "cv_gini_std": 0.008184700160413326,
+      "cv_ks_std": 0.00949699532276484,
+      "cv_pr_auc_std": 0.00512642389943613,
+      "cv_brier_std": 0.00011811649661425297,
+      "cv_log_loss_std": 0.0007706554365050598,
+      "cv_mean_pred_std": 3.420721026268426e-05,
+      "cv_base_rate_std": 5.683996065677607e-07
+    },
+    "n_estimators": null,
+    "source": "full-data CV run with these exact settings and folds",
+    "signature": "474db8deecc5"
+  },
+  "et": {
+    "metrics": {
+      "cv_roc_auc_mean": 0.7563747655223598,
+      "cv_gini_mean": 0.5127495310447197,
+      "cv_ks_mean": 0.3846352308704466,
+      "cv_pr_auc_mean": 0.23531797826382803,
+      "cv_brier_mean": 0.06963214746436651,
+      "cv_log_loss_mean": 0.2538376842455649,
+      "cv_mean_pred_mean": 0.08075608728564136,
+      "cv_base_rate_mean": 0.08073006646473174,
+      "cv_roc_auc_std": 0.003755044981817946,
+      "cv_gini_std": 0.007510089963635892,
+      "cv_ks_std": 0.00847717439009576,
+      "cv_pr_auc_std": 0.005251474819369378,
+      "cv_brier_std": 0.00010135137388220757,
+      "cv_log_loss_std": 0.0005224073513197814,
+      "cv_mean_pred_std": 7.292432977984295e-05,
+      "cv_base_rate_std": 5.683996065677607e-07
+    },
+    "n_estimators": null,
+    "source": "full-data CV run with these exact settings and folds",
+    "signature": "84344fb46049"
+  }
+}
