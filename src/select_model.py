@@ -1,27 +1,30 @@
 """
-AutoML-driven model selection on the full training data (assignment step #4).
+AutoML model selection on the full training data, then champion vs baseline (assignment step #4).
 
-Stage 2a (`src/automl.py`) runs FLAML on a 50k-row sample to screen algorithm families.
-This script takes the learners FLAML searched, maps each one to a full-data candidate,
-and evaluates every candidate on the FULL training split with the SAME 3-fold stratified
-CV (StratifiedKFold, shuffle=True, random_state=seed), so all scores are directly
-comparable. The champion is whichever candidate has the highest CV ROC-AUC: nothing about
-the winner is hard-coded. The test set is used only after selection, to report the
-champion once (`--refit`).
+Selection logic
+---------------
+1. AutoML screen: `src/automl.py` (FLAML) ranks the algorithm families on the training split.
+   Each family is scored by its best learner, and the top `--top-families` families (default 1)
+   are selected. Choosing by family, not by learner, means a learner is not dropped just because
+   it got little search time in the screen.
+2. Full-data training: every model in the selected family is trained on the FULL training split
+   with the SAME 3-fold stratified CV (StratifiedKFold, shuffle=True, random_state=seed). The one
+   with the highest CV ROC-AUC is the best model.
+3. Baseline comparison: the logistic regression baseline (`lr`) is trained the same way, on the same
+   folds. The best model becomes champion only if it beats the baseline; otherwise the baseline
+   stays champion. Nothing about the winner is hard-coded.
+4. The test set is used only after selection, to report the champion once (`--refit`).
 
-Candidate list
---------------
-By default the candidates come from the AutoML leaderboard (`reports/automl/leaderboard.json`):
-every learner FLAML searched is mapped to its full-data candidate below, and the logistic
-regression baseline is always included. `--top-families K` keeps only the K best families
-from the AutoML screen; `--models` overrides the list entirely.
+`--top-families 0` keeps every family; `--models` overrides the list entirely. Screened-out models are not trained. If the CV cache already
+holds a result for one, it is reported under `screen_check` so the screen can be verified,
+but it never competes for champion.
 
     FLAML learner   ->  candidate   family
     lgbm            ->  lgbm        gradient-boosted trees (LightGBM)
     xgboost         ->  xgb         gradient-boosted trees (XGBoost)
     rf              ->  rf          bagged trees
     extra_tree      ->  et          bagged trees
-    lrl1            ->  lr          linear (the L2 baseline from train.py stands in)
+    lrl1            ->  lr          linear (the baseline's family)
 
 Boosted-tree candidates pick their number of trees by early stopping on a 10% stratified
 slice of train (as in train.py). CV results are cached in
@@ -30,8 +33,8 @@ only trains candidates that are new or changed.
 
 Usage
 -----
-    python src/select_model.py                       # candidates from the AutoML leaderboard
-    python src/select_model.py --top-families 2      # only the two best AutoML families
+    python src/select_model.py                       # top AutoML family on full train, then vs the baseline
+    python src/select_model.py --top-families 0      # every family AutoML searched
     python src/select_model.py --refit --mlflow      # refit + score the champion, log to MLflow
     python src/select_model.py --models xgb,lgbm     # explicit candidate list
 """
@@ -135,6 +138,7 @@ def signature(name: str, cv: int, seed: int, n_train: int) -> str:
 
 
 def candidates_from_automl(path: Path, top_families: int | None) -> tuple[list[str], dict]:
+    """Models of the top AutoML families (the challengers), plus the baseline for comparison."""
     board = json.loads(path.read_text())["leaderboard"]
     learner_to_cand = {a: c for c, spec in CANDIDATES.items() for a in spec["automl"]}
     fam_score = {}
@@ -143,20 +147,27 @@ def candidates_from_automl(path: Path, top_families: int | None) -> tuple[list[s
         if cand:
             fam = CANDIDATES[cand]["family"]
             fam_score[fam] = max(fam_score.get(fam, 0.0), row["best_cv_roc_auc"])
-    keep = sorted(fam_score, key=fam_score.get, reverse=True)[:top_families] if top_families else list(fam_score)
-    chosen = [learner_to_cand[r["learner"]] for r in board
-              if r["learner"] in learner_to_cand and CANDIDATES[learner_to_cand[r["learner"]]]["family"] in keep]
-    chosen = list(dict.fromkeys(chosen))  # de-duplicate, keep AutoML order
-    if BASELINE not in chosen:
-        chosen.append(BASELINE)
-    return chosen, {"families_kept": keep, "family_best_automl_auc": fam_score}
+    base_fam = CANDIDATES[BASELINE]["family"]
+    ranked = sorted(fam_score, key=fam_score.get, reverse=True)
+    keep = ranked[:top_families] if top_families else ranked
+    challengers = [learner_to_cand[r["learner"]] for r in board
+                   if r["learner"] in learner_to_cand
+                   and CANDIDATES[learner_to_cand[r["learner"]]]["family"] in keep]
+    challengers = [c for c in dict.fromkeys(challengers) if c != BASELINE]  # de-duplicate, AutoML order
+    return [BASELINE] + challengers, {"baseline": BASELINE, "baseline_family": base_fam,
+                                      "challenger_families": keep, "challengers": challengers,
+                                      "family_best_automl_auc": fam_score}
 
 
-def plot_leaderboard(rows: list[dict], champion: str, path: Path):
-    rows = sorted(rows, key=lambda r: r["cv_roc_auc_mean"])
+def plot_leaderboard(rows: list[dict], champion: str, path: Path, screened: list[dict] | None = None):
+    screened = screened or []
+    rows = sorted(screened, key=lambda r: r["cv_roc_auc_mean"]) + sorted(rows, key=lambda r: r["cv_roc_auc_mean"])
     fig, ax = plt.subplots(figsize=(7, 0.6 * len(rows) + 1.2))
-    colors = ["#2B1B5A" if r["name"] == champion else "#9AA5C4" for r in rows]
-    ax.barh([r["label"] for r in rows], [r["cv_roc_auc_mean"] for r in rows],
+    colors = ["#2B1B5A" if r["name"] == champion else ("#DADDE6" if r.get("screened_out") else "#9AA5C4")
+              for r in rows]
+    labels = [r["label"] + (" (screened out)" if r.get("screened_out") else
+                            " (baseline)" if r["name"] == BASELINE else "") for r in rows]
+    ax.barh(labels, [r["cv_roc_auc_mean"] for r in rows],
             xerr=[r["cv_roc_auc_std"] for r in rows], color=colors, capsize=3)
     for i, r in enumerate(rows):
         ax.text(r["cv_roc_auc_mean"] + r["cv_roc_auc_std"] + 0.0015, i, f"{r['cv_roc_auc_mean']:.4f}",
@@ -176,7 +187,8 @@ def main():
     ap.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "reports" / "model_selection")
     ap.add_argument("--models-dir", type=Path, default=PROJECT_ROOT / "models")
     ap.add_argument("--models", default=None, help="explicit comma list, overrides the AutoML leaderboard")
-    ap.add_argument("--top-families", type=int, default=None, help="keep the K best AutoML families")
+    ap.add_argument("--top-families", type=int, default=1,
+                    help="train the models of the K best AutoML families (0 = every family)")
     ap.add_argument("--cv", type=int, default=3)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--refit", action="store_true", help="refit the champion on full train and score test once")
@@ -189,7 +201,7 @@ def main():
     if args.models:
         names, screen = [m.strip() for m in args.models.split(",") if m.strip()], {"source": "--models"}
     elif args.automl_leaderboard.exists():
-        names, screen = candidates_from_automl(args.automl_leaderboard, args.top_families)
+        names, screen = candidates_from_automl(args.automl_leaderboard, args.top_families or None)
         screen["source"] = str(args.automl_leaderboard.relative_to(PROJECT_ROOT)) \
             if args.automl_leaderboard.is_relative_to(PROJECT_ROOT) else str(args.automl_leaderboard)
     else:
@@ -242,13 +254,38 @@ def main():
                      "n_estimators": cache[name].get("n_estimators")})
 
     rows.sort(key=lambda r: r["cv_roc_auc_mean"], reverse=True)
-    champion = rows[0]["name"]
+    for r in rows:
+        r["role"] = "baseline" if r["name"] == BASELINE else "challenger"
+    base_row = next((r for r in rows if r["name"] == BASELINE), None)
+    challengers = [r for r in rows if r["role"] == "challenger"]
+    best_challenger = challengers[0] if challengers else None
+    if base_row and best_challenger:  # a challenger must beat the baseline to become champion
+        champion = best_challenger["name"] if best_challenger["cv_roc_auc_mean"] > base_row["cv_roc_auc_mean"] \
+            else BASELINE
+    else:
+        champion = rows[0]["name"]
+    champ_auc = next(r["cv_roc_auc_mean"] for r in rows if r["name"] == champion)
     for i, r in enumerate(rows, 1):
         r["rank"] = i
-        r["gap_to_champion"] = r["cv_roc_auc_mean"] - rows[0]["cv_roc_auc_mean"]
+        r["gap_to_champion"] = r["cv_roc_auc_mean"] - champ_auc
+    # screened-out candidates: never trained here, reported only if the cache already has them
+    screened = []
+    for name, spec in CANDIDATES.items():
+        if name in names:
+            continue
+        hit = cache.get(name, {})
+        if hit.get("signature") == signature(name, args.cv, args.seed, len(X_train)):
+            m = hit["metrics"]
+            screened.append({"name": name, "label": spec["label"], "family": spec["family"],
+                             "cv_roc_auc_mean": m["cv_roc_auc_mean"], "cv_roc_auc_std": m["cv_roc_auc_std"],
+                             "screened_out": True})
     summary = {"protocol": {"cv_folds": args.cv, "seed": args.seed, "n_train": len(X_train),
                             "selection_metric": "cv_roc_auc_mean", "identical_folds": True},
-               "candidate_screen": screen, "leaderboard": rows, "champion": champion}
+               "candidate_screen": {**screen, "shortlist": names},
+               "leaderboard": rows,
+               "best_challenger": best_challenger["name"] if best_challenger else None,
+               "champion_beats_baseline": bool(base_row and champion != BASELINE),
+               "champion": champion, "screen_check": screened}
 
     if args.refit:
         with timer(f"refit {champion} on full train"):
@@ -264,13 +301,17 @@ def main():
                           [args.out_dir / "leaderboard.png"], args.experiment)
 
     (args.out_dir / "leaderboard.json").write_text(json.dumps(summary, indent=2))
-    plot_leaderboard(rows, champion, args.out_dir / "leaderboard.png")
+    plot_leaderboard(rows, champion, args.out_dir / "leaderboard.png", screened)
 
-    print(f"\n{'rank':<6}{'model':<22}{'family':<26}{'CV ROC-AUC':>18}")
+    print(f"\n{'rank':<6}{'model':<22}{'role':<12}{'family':<26}{'CV ROC-AUC':>18}")
     for r in rows:
-        print(f"{r['rank']:<6}{r['label']:<22}{r['family']:<26}"
+        print(f"{r['rank']:<6}{r['label']:<22}{r['role']:<12}{r['family']:<26}"
               f"{r['cv_roc_auc_mean']:>10.4f} ± {r['cv_roc_auc_std']:.4f}")
-    print(f"\nChampion (highest CV ROC-AUC): {CANDIDATES[champion]['label']}")
+    for r in screened:
+        print(f"{'-':<6}{r['label']:<22}{'screened':<12}{r['family']:<26}"
+              f"{r['cv_roc_auc_mean']:>10.4f} ± {r['cv_roc_auc_std']:.4f}   (screened out by AutoML; check only)")
+    verdict = "beats the baseline" if champion != BASELINE else "no challenger beat the baseline"
+    print(f"\nChampion: {CANDIDATES[champion]['label']} ({verdict})")
 
 
 if __name__ == "__main__":

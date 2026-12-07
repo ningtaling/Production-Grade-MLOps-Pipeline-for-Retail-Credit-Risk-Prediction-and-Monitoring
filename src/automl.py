@@ -4,9 +4,10 @@ refine which category of model to train.
 
 What it does
 ------------
-1. Takes a stratified sample of the TRAIN split (default 50,000 rows). The test
-   set is never loaded for fitting or scoring, so it stays a clean holdout for
-   `src/train.py` and the deployed model.
+1. Uses the TRAIN split: all of it by default, or a stratified sample with
+   `--sample N` (the reported run used `--sample 50000 --time-budget 600` to fit
+   free Colab). The test set is never loaded for fitting or scoring, so it stays
+   a clean holdout.
 2. Applies the same preprocessing as the LR baseline (median impute + scale +
    one-hot, from `src/preprocessing.py`) so every algorithm sees the same inputs.
 3. Runs a time-budgeted FLAML search over five learners, scored by 3-fold CV ROC-AUC:
@@ -18,9 +19,9 @@ What it does
 
 How the result is used
 ----------------------
-The leaderboard tells us which family to invest in. `src/train.py` then trains
-the final models (LR baseline + XGBoost challenger) on the full training data.
-This script does not create or replace any model used downstream
+The leaderboard is the candidate list for `src/select_model.py`, which evaluates
+every candidate on the full training data with the same CV folds and picks the
+champion. This script does not create or replace any model used downstream
 (`models/xgb.joblib`, `test_predictions.csv` are untouched).
 
 Outputs (`reports/automl/` by default)
@@ -34,9 +35,9 @@ Outputs (`reports/automl/` by default)
 
 Usage
 -----
-    python src/automl.py                                  # 50k sample, 10-minute budget
-    python src/automl.py --time-budget 900 --mlflow       # 15 minutes, log to MLflow
-    python src/automl.py --sample 20000 --time-budget 120 # quick check
+    python src/automl.py --mlflow                          # full train split, 60-minute budget
+    python src/automl.py --sample 50000 --time-budget 600  # the reported run (fits free Colab)
+    python src/automl.py --sample 20000 --time-budget 120  # quick check
 """
 from __future__ import annotations
 
@@ -152,8 +153,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--processed-dir", type=Path, default=PROJECT_ROOT / "data" / "processed")
     ap.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "reports" / "automl")
-    ap.add_argument("--sample", type=int, default=50000, help="stratified rows of TRAIN used for the search")
-    ap.add_argument("--time-budget", type=int, default=600, help="total FLAML search time in seconds")
+    ap.add_argument("--sample", type=int, default=0,
+                    help="stratified rows of TRAIN used for the search (0 = the full train split)")
+    ap.add_argument("--time-budget", type=int, default=3600, help="total FLAML search time in seconds")
     ap.add_argument("--n-splits", type=int, default=3, help="CV folds inside the search")
     ap.add_argument("--estimators", default="lgbm,xgboost,rf,extra_tree,lrl1")
     ap.add_argument("--seed", type=int, default=42)
@@ -173,7 +175,7 @@ def main():
     X_train, y_train, _, _ = load_splits(args.processed_dir)  # test split is not used here
     f64 = X_train.select_dtypes("float64").columns
     X_train[f64] = X_train[f64].astype(np.float32)
-    n = min(args.sample, len(X_train))
+    n = len(X_train) if not args.sample else min(args.sample, len(X_train))
     if n < len(X_train):
         X_s, _, y_s, _ = train_test_split(X_train, y_train, train_size=n, stratify=y_train,
                                           random_state=args.seed)
