@@ -60,7 +60,6 @@ No single signal catches every failure, which is why the monitor combines five o
 
 ![Monitoring dashboard](reports/monitoring/figures/index_dashboard.png)
 
-
 ## Exploratory data analysis
 
 <p>
